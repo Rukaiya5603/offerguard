@@ -1,0 +1,11 @@
+services:
+  offerguard:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - DATABASE_PATH=/app/data/offerguard.db
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
